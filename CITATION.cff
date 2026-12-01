@@ -10,3 +10,6 @@ authors:
     orcid: "https://orcid.org/0009-0002-5055-2527"
 repository-code: "https://github.com/kiritozjk/moving-maxima-time-reversibility"
 abstract: "For finite positive strictly unimodal moving maxima with iid unit Frechet shocks, each individual window maximum and maximizing date has a joint law determined by peak and two wing masses. A reversible and irreversible model share all these marginal window laws. Signed two-point order comparisons at alternating lags from the support diameter characterize kernel mirror symmetry and reversibility in this class. A flat-wing counterexample, finite-window regularly varying shock extension and 1302 exact enumerated cases are provided. Synthetic mathematical results, not peer reviewed; novelty screen bounded."
+date-released: '2026-12-01'
+doi: '10.5281/zenodo.24705183'
+url: 'https://doi.org/10.5281/zenodo.24705183'
