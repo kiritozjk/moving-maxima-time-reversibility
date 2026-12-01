@@ -1,0 +1,2 @@
+B04 1302 strict unimodal cases PASS ['0', '1/7', '-1/33'] [12, 7, 7, 7, 7, 7, 12]
+B04 outside-class example (1, 1, 2, 1) all-lag differences ['0', '-1/8', '0']

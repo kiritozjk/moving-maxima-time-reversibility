@@ -1,0 +1,2 @@
+import numpy as np, matplotlib.pyplot as plt
+fig,ax=plt.subplots(1,2,figsize=(8,3.5));t=np.arange(1,6);a=np.array([1,4,7,3,2])/17;b=np.array([1,4,7,4,1])/17;ax[0].plot(t,a,'o-',label='asymmetric');ax[0].plot(t,b,'s--',label='symmetric');ax[0].set(xlabel='Pulse day',ylabel='Weight',xticks=t);ax[0].legend(frameon=False,fontsize=8);ax[1].bar(np.arange(1,8),np.array([12,7,7,7,7,7,12])/59,color='#4574a3');ax[1].set(xlabel='Window peak date',ylabel='Probability',xticks=np.arange(1,8));fig.tight_layout();fig.savefig('figure.pdf');plt.close(fig)

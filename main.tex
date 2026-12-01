@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\hypersetup{hidelinks}
+\title{Identical window maxima and a finite order-comparison test of reversibility for moving maxima}
+\author{Jingkun Zhang\\Independent Researcher\\ORCID: 0009-0002-5055-2527}
+\date{Research note, version 0.1 --- December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a stationary finite moving-maximum process with a positive strictly unimodal kernel and independent unit Fr\'echet shocks, we derive the joint law of every individual consecutive-window maximum and its unique maximizing date. This law depends only on the peak and the two wing masses. Hence a reversible and an irreversible process can share all these laws, even after conditioning on exceedance. In contrast, the signed pairwise order probabilities at alternating lags from the support diameter completely identify mirror symmetry, and thus reversibility, in this class. A counterexample shows that the strict shape restriction matters. Exact enumeration and a finite-window heavy-tail extension are supplied.
+\end{abstract}
+\section{Model}
+Moving maxima are established extreme-value models \cite{hall,zhang}. Maximum-location symmetry is a known necessary consequence of time reversal \cite{mori}. We ask exactly what is identified by that statistic and by selected two-point comparisons in a restricted model. Let \((Z_s)_{s\in\mathbb Z}\) be independent unit Fr\'echet variables, \(\Pr(Z_s\le z)=e^{-1/z}\) for \(z>0\), and
+\[
+X_t=\max_{0\le j\le m} a_j Z_{t-j},\qquad a_j>0,\quad \sum_{j=0}^m a_j=1.
+\]
+The kernel is strictly increasing to a unique peak at \(q\) and strictly decreasing thereafter (an empty wing is allowed). Write \(c=a_q\), \(L=\sum_{j<q}a_j\), \(R=\sum_{j>q}a_j\). Set \(a_j=0\) outside the support. The process is stationary and has unit Fr\'echet marginals. Reversibility means equality of all finite-dimensional distributions under time reflection.
+\section{Information in window maxima}
+\begin{theorem}\label{thm:peak}
+For a window of length \(n\ge2\), and \(x>0\), let \(M_n=\max_{1\le t\le n}X_t\), with maximizing date \(T_n\), and \(D_n=1+(n-1)c\). Then
+\[
+\Pr(M_n\le x)=e^{-D_n/x},\qquad
+\Pr(T_n=i)=D_n^{-1}\begin{cases}c+R&i=1,\\c&1<i<n,\\c+L&i=n.\end{cases}
+\]
+The maximum and its date are independent. For each individual \(n\), the joint law is determined by \((c,L,R)\), and its date law is reflection-symmetric iff \(L=R\).
+\end{theorem}
+\begin{proof}
+For each shock intersecting the window, write its maximal visible weight as \(w_s>0\). Strict unimodality makes the visible maximizing date unique. A shock peaking in the window contributes \(c\) to its own peak date. Peaks before the window contribute the descending-wing weights at date one, totaling \(R\); peaks after the window contribute the ascending-wing weights at the last date, totaling \(L\). The reciprocal of \(w_sZ_s\) is exponential with rate \(w_s\). Independent exponentials have a minimum exponential with total rate, and the winning index is independent of that minimum with probability proportional to rate. Inverting the minimum gives the stated joint law, and a unique winner almost surely. The total is \(nc+L+R=D_n\). For \(n=1\) the date is deterministic and the marginal is unit Fr\'echet.
+\end{proof}
+\section{A complete order test in the strict shape class}
+For a lag \(d>0\), define the signed order probability
+\[
+B_d=\Pr(X_0>X_d)-\Pr(X_0<X_d),\qquad
+\Theta_d=\sum_{j\in\mathbb Z}\max(a_j,a_{j+d}).
+\]
+\begin{lemma}\label{lem:sign}
+For \(1\le d\le m\),
+\[
+ B_d\Theta_d=\sum_{j=0}^{m-d}\operatorname{sgn}(a_j-a_{j+d})\min(a_j,a_{j+d}).
+\]
+For \(d>m\), \(B_d=0\).
+\end{lemma}
+\begin{proof}
+Apply the exponential race to the maximum over the two dates. The winning shock with coefficients \(a_j,a_{j+d}\) contributes its larger coefficient as rate. If its coefficients differ, the larger side wins; if equal and positive, both observations attain exactly the same value. This handles nonzero tie probability despite continuous shocks. Thus \(B_d\Theta_d\) equals the sum of signed maxima. Subtract \(\sum_j(a_j-a_{j+d})=0\); each signed maximum becomes a signed minimum, and nonoverlapping terms vanish. Beyond the support diameter the observations are independent.
+\end{proof}
+\begin{theorem}\label{thm:order}
+The following are equivalent within the positive strictly unimodal finite-kernel class: (i) the process is reversible; (ii) \(a_j=a_{m-j}\) for every \(j\); (iii) \(B_d=0\) for all positive lags \(d=m,m-2,m-4,\ldots\).
+\end{theorem}
+\begin{proof}
+A symmetric kernel gives a reflected process with the same law by reflecting and translating the iid shock indices, so (ii) implies (i). Reflection symmetry and stationarity imply exchangeability of \((X_0,X_d)\), giving (iii). For the converse, the formula at \(d=m\) contains only the pair of positive endpoints, so \(a_0=a_m\). Suppose all outer pairs \(a_j=a_{m-j}\) with \(j<k\) are established. At \(d=m-2k>0\) the overlap indices are \(0,\ldots,2k\). Pair \(j<k\) with \(2k-j\). The two interior weights \(a_{j+d}\) and \(a_{2k-j}\) lie strictly between the two equal outer endpoints in index. Strict unimodality makes both larger than those endpoint weights. Their terms are therefore opposite signed copies of \(a_j\), cancelling. The middle term is the signed minimum of \(a_k,a_{m-k}\), and zero implies equality by positivity. Induction completes all mirror pairs. The case \(m=0\) is iid and trivial.
+\end{proof}
+\section{Exact indistinguishability and limits of the test}
+Compare \(a=(1,4,7,3,2)/17\) and \(b=(1,4,7,4,1)/17\). Both have \(c=7/17,L=R=5/17\). Theorem~\ref{thm:peak} matches every individual window maximum/date distribution; conditioning on any maximum threshold preserves equality. For seven dates, the position probabilities have numerator \((12,7,7,7,7,7,12)\) over 59. The kernel \(b\) is symmetric and reversible; \(a\) is not, with \(B_1=0,B_2=1/7,B_4=-1/33\). The marginal law of each window is matched, not the joint law of overlapping window statistics.
+\begin{figure}[ht]\centering\includegraphics[width=.9\linewidth]{figure.pdf}\caption{Different pulse shapes with the same peak and wing masses (left); exact seven-date argmax law, shared by both kernels (right).}\end{figure}
+The strict shape restriction cannot simply be removed: kernel \((1,1,2,1)/5\) has a unique peak but a flat ascending segment. At the prescribed lags 3 and 1 its signed differences vanish, yet \(B_2=-1/8\), so it is irreversible. We do not claim minimality of the selected lag set or a characterization of general multiple-kernel models.
+\section{A regularly varying shock extension}
+Suppose nonnegative iid shocks have tail \(\Pr(Z>u)=u^{-\alpha}\ell(u)\), \(\alpha>0\), with slowly varying \(\ell\). For any fixed finite observation window the visible contribution of a shock of maximal weight \(w>0\) exceeds \(u\) with probability asymptotic to \(w^\alpha\Pr(Z>u)\). Two distinct shocks both exceeding the window threshold have probability \(O(\Pr(Z>u)^2)\). Thus conditioned on the window maximum exceeding \(u\), with probability tending to one a unique crossing shock determines the maximum and its date. Its index probability tends to its powered weight divided by total powered weight. The conditional peak/date probabilities follow Theorem~\ref{thm:peak} with normalized powered weights \(a_j^\alpha/\sum a_l^\alpha\). More precisely, for \(x\ge1\) the joint probability of normalized maximum greater than \(x\) and a given date, conditional on exceedance, tends to \(x^{-\alpha}\) times that date probability. The same unique-crossing argument for two dates gives Lemma~\ref{lem:sign} as the high-threshold conditional order-difference limit with powered weights. Equal winning weights yield a tie even if the other shocks are below threshold. This is a fixed-window asymptotic statement, not a claim about all finite-threshold or full-process statistics for arbitrary shock laws.
+\section{Exact checks and application boundary}
+All 1,302 strictly unimodal integer sequences of lengths 2--8 with weights in 1--6 were independently enumerated (normalization does not change order signs); the alternating-lag criterion exactly matched mirror symmetry. Explicit enumeration of visible shock peaks verified the date formula at lengths 2,3,5,7. Classical moving-maxima parameter estimation and ordinal irreversibility tests \cite{zhang,zanin} use different and often richer information. A targeted screen did not establish an identical alternating-lag theorem; it is not an exhaustive proof of novelty. Rainfall dry days, discretization ties, seasonality and statistical test power need separate treatment. No actual rainfall sequence is analyzed here.
+\section*{Attribution and status}
+The accountable human author is Jingkun Zhang. Astra supplied the initial construction and arguments; ChatGPT (OpenAI) independently rederived the mathematics, checked the computations, and prepared the strengthened results and manuscript. These AI tools are research collaborators, not scholarly authors. This is an internally checked mathematical research note, not an externally refereed paper or a certification of worldwide priority. The novelty screen is bounded. No empirical data were used. Original scholarly material is released under CC BY 4.0 and original code under MIT, only to the extent of rights held.
+
+\begin{thebibliography}{9}
+\bibitem{mori} F. Mori, S. N. Majumdar and G. Schehr, Time to reach the maximum for a stationary stochastic process, Phys. Rev. E 106, 054110 (2022), \href{https://doi.org/10.1103/PhysRevE.106.054110}{doi:10.1103/PhysRevE.106.054110}.
+\bibitem{hall} P. Hall, L. Peng and Q. Yao, Moving-maximum models for extrema of time series (2002), \href{https://www.sciencedirect.com/science/article/pii/S0378375801001975}{publisher record}, abstract consulted.
+\bibitem{zhang} Z. Zhang and R. L. Smith, The behavior of multivariate maxima of moving maxima processes, \href{https://rls.sites.oasis.unc.edu/postscript/rs/BehaviorM4_R.pdf}{author manuscript} (2004).
+\bibitem{zanin} M. Zanin et al., Assessing time series reversibility through permutation patterns, Entropy 20, 665, \href{https://doi.org/10.3390/e20090665}{doi:10.3390/e20090665} (2018).
+\end{thebibliography}
+\end{document}

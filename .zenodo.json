@@ -1,0 +1,23 @@
+{
+  "title": "Identical window maxima and a finite order-comparison test of reversibility for moving maxima",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>For finite positive strictly unimodal moving maxima with iid unit Frechet shocks, each individual window maximum and maximizing date has a joint law determined by peak and two wing masses. A reversible and irreversible model share all these marginal window laws. Signed two-point order comparisons at alternating lags from the support diameter characterize kernel mirror symmetry and reversibility in this class. A flat-wing counterexample, finite-window regularly varying shock extension and 1302 exact enumerated cases are provided. Synthetic mathematical results, not peer reviewed; novelty screen bounded.</p><p>Jingkun Zhang is the accountable human author. Astra supplied the initial construction and arguments; ChatGPT independently checked, refined and prepared the proof and reproducibility package. AI collaborators are not scholarly authors.</p><p>Original scholarly text, figures and documentation: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Original code: MIT (LICENSE-MIT.txt). Applies only to the extent of rights held; excludes third-party material. Astra and ChatGPT are credited AI collaborators, not scholarly authors.\n</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "moving maxima",
+    "time reversibility",
+    "extreme values",
+    "ordinal statistics",
+    "rainfall"
+  ]
+}
